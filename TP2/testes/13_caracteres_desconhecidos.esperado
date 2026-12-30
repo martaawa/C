@@ -1,0 +1,4 @@
+Erro lexical na linha 2: lexema '@'
+Erro lexical na linha 3: lexema '='
+Erro lexical na linha 4: lexema '!'
+Ficheiro inválido (erros lexicais: 3; erros sintáticos: 0).

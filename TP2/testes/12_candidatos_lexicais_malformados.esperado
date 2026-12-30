@@ -1,0 +1,5 @@
+Erro lexical na linha 2: lexema 'EST-AA001'
+Erro lexical na linha 3: lexema 'EST-A101'
+Erro lexical na linha 4: lexema '012'
+Erro lexical na linha 5: lexema '12abc'
+Ficheiro inválido (erros lexicais: 4; erros sintáticos: 0).
