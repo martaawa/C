@@ -1,0 +1,5 @@
+PROGRAMA EST-AA01 {
+    SENAO {
+        ABRIR();
+    }
+}

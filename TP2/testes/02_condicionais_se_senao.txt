@@ -1,0 +1,10 @@
+PROGRAMA EST-AA01 {
+    SE (HUMIDADE(2)<=30) {
+        REGAR(1, 10);
+    }
+    SE (HUMIDADE(4) != 50) {
+        AQUECER(20);
+    } SENAO {
+        PARAR();
+    }
+}

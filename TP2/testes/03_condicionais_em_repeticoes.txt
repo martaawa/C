@@ -1,0 +1,13 @@
+PROGRAMA EST-AA01 {
+    REPETIR(3) {
+        SE (HUMIDADE(1) < 25) {
+            REGAR(1, 5);
+        } SENAO {
+            SE (HUMIDADE(1) >= 80) {
+                ABRIR();
+            } SENAO {
+                ESPERAR(2);
+            }
+        }
+    }
+}

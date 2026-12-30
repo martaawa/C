@@ -1,0 +1,22 @@
+# GreenScript (TP2)
+
+Compilador/analisador desenvolvido em Flex e Bison.
+
+## Estrutura
+- `src/greenscript.l` — analisador léxico (Gui)
+- `src/greenscript.y` — analisador sintático (grupo: Marta, Alex e restante equipa)
+- `testes/` — casos de teste (`.txt`) e resultados esperados (`.esperado`)
+- `relatorio.pdf` — relatório do grupo (máx. 4 páginas)
+
+## Compilação (Linux / WSL / MSYS2)
+```bash
+bison -Wcounterexamples -d -o src/greenscript.tab.c src/greenscript.y
+flex -o src/lex.yy.c src/greenscript.l
+gcc -Wall -Wextra -o greenscript src/greenscript.tab.c src/lex.yy.c
+
+
+for f in testes/*.txt; do
+    echo "=== $f ==="
+    ./greenscript "$f"
+    echo "exit=$?"
+done

@@ -1,5 +1,5 @@
 
-%option noyywrap noinput nounput
+%option noyywrap noinput nounput 
 
 %{
 #include <stdio.h>
@@ -26,7 +26,7 @@ INTEIRO 0|[1-9][0-9]*
 %%
 
 "#"[^\r\n]*   { }
-[ \t]+        { }
+[ \t]+        { }   
 \r\n|\n|\r    { linha++; }
 
 "LIGAR"|"DESLIGAR"|"ABRIR"|"FECHAR"|"AQUECER"|"PARAR"|"REGAR"|"ESPERAR"|"SE"|"SENAO"|"HUMIDADE"|"REPETIR"  { token(yytext); }

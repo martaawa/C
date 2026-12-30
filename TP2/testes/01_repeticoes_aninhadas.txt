@@ -1,0 +1,10 @@
+# Repeticoes aninhadas com expressoes e sem espacos na subtracao
+PROGRAMA EST-AA01 {
+    REPETIR(2 + 3) {
+        ABRIR();
+        REPETIR(10-2) {
+            ESPERAR(5);
+        }
+        FECHAR();
+    }
+}
