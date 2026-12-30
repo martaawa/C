@@ -24,7 +24,7 @@ O autómato inclui um estado inicial, um estado final e um estado de erro para s
 
 ### DFA Construído
 
-<img width="1099" height="605" alt="DFA drawio" src="https://github.com/user-attachments/assets/1d93ab1c-3712-457f-bfd8-5ade30f8d0c9" />
+<img width="1099" height="605" alt="DFAFUNDOBRANCO drawio" src="https://github.com/user-attachments/assets/1ea261ff-4bb2-4013-9571-e6b9911a2530" />
 
 ### 3.Analisador lexical em FLEX.
 
