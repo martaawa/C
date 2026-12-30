@@ -184,4 +184,12 @@ Para gerar o parser Bison a partir da pasta `TP2`:
 bison -Wcounterexamples -d -o src/greenscript.tab.c src/greenscript.y
 ```
 
+## Analisador lexical e integração
+
+O ficheiro `src/greenscript.l` contém o scanner Flex, a função `yyerror()` e o `main()`. O scanner devolve os tokens declarados na gramática Bison, reconhece os comandos e palavras reservadas, identificadores de estufa no formato `EST-[A-Z]{2}[0-9]{2}`, inteiros, delimitadores e operadores relacionais e aritméticos.
+
+O hífen é reconhecido como subtração entre identificadores válidos, mesmo sem espaços. Identificadores malformados, sequências alfanuméricas inválidas e caracteres desconhecidos são reportados como erros lexicais. O diagnóstico indica a linha e o lexema; um erro sintático no fim da entrada indica o fim do ficheiro.
+
+`main()` percorre primeiro todo o ficheiro para registar erros lexicais. Se não encontrar nenhum, reinicia o scanner e chama `yyparse()`. O programa termina com código `0` para um ficheiro válido, `1` para um ficheiro inválido e `2` para erro de utilização ou abertura.
+
 O diretorio TP2 neste repositorio ainda nao inclui o lexer Flex nem o programa principal necessarios para compilar e executar o analisador completo.
