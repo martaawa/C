@@ -4,7 +4,7 @@ Compilador/analisador desenvolvido em Flex e Bison.
 
 ## Estrutura
 - `src/greenscript.l` — analisador léxico (Gui)
-- `src/greenscript.y` — analisador sintático (grupo: Marta, Alex e restante equipa)
+- `src/greenscript.y` — analisador sintático do grupo
 - `testes/` — casos de teste (`.txt`) e resultados esperados (`.esperado`)
 - `relatorio.pdf` — relatório do grupo (máx. 4 páginas)
 

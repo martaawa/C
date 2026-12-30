@@ -1,0 +1,5 @@
+PROGRAMA EST-AA01 {
+    ESPERAR((2 + 3) * 4);
+    ESPERAR(10 - 2 * 3);
+    ESPERAR(10 - 2 - 3);
+}

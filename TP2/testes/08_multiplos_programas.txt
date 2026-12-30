@@ -1,0 +1,7 @@
+PROGRAMA EST-AA01 {
+    PARAR();
+}
+
+PROGRAMA EST-BB02 {
+    ESPERAR(1);
+}

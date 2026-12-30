@@ -1,0 +1,35 @@
+Analisador sintatico GreenScript
+
+A parte implementada define a estrutura do programa e as expressoes aritmeticas usadas nos comandos. Um ficheiro contem um ou mais programas; cada programa e identificado por uma estufa e tem um bloco com pelo menos uma instrucao. Os blocos de repeticao e decisao tambem nao podem estar vazios.
+
+As expressoes aceitam numeros inteiros, parenteses e os operadores +, - e *. A multiplicacao tem precedencia sobre a adicao e a subtracao. Adicao e subtracao partilham precedencia e, tal como a multiplicacao, associam a esquerda. Nao existem operadores unarios.
+
+Gramatica (EBNF)
+
+programa_principal = programa_estufa, { programa_estufa } ;
+programa_estufa = T_PROGRAMA, ID_ESTUFA, CHAV_ESQ, lista_instrucoes, CHAV_DIR ;
+lista_instrucoes = passo_estufa, { passo_estufa } ;
+bloco_estufa = CHAV_ESQ, lista_instrucoes, CHAV_DIR ;
+passo_estufa = acao_simples | laco_repetir | decisao_estufa ;
+
+expr_aritmetica = termo, { (OPERACAO_MAIS | OPERACAO_MENOS), termo } ;
+termo = fator, { OPERACAO_VEZES, fator } ;
+fator = NUM_INT | ABRE_PAR, expr_aritmetica, FECHA_PAR ;
+
+acao_simples = T_LIGAR, ABRE_PAR, ID_ESTUFA, FECHA_PAR, PONTOVIRG
+             | T_DESLIGAR, ABRE_PAR, FECHA_PAR, PONTOVIRG
+             | T_ABRIR, ABRE_PAR, FECHA_PAR, PONTOVIRG
+             | T_FECHAR, ABRE_PAR, FECHA_PAR, PONTOVIRG
+             | T_PARAR, ABRE_PAR, FECHA_PAR, PONTOVIRG
+             | T_REGAR, ABRE_PAR, expr_aritmetica, VIRGULA, expr_aritmetica, FECHA_PAR, PONTOVIRG
+             | T_AQUECER, ABRE_PAR, expr_aritmetica, FECHA_PAR, PONTOVIRG
+             | T_ESPERAR, ABRE_PAR, expr_aritmetica, FECHA_PAR, PONTOVIRG ;
+
+laco_repetir = T_REPETIR, ABRE_PAR, expr_aritmetica, FECHA_PAR, bloco_estufa ;
+decisao_estufa = T_SE, ABRE_PAR, leitura_solo, FECHA_PAR, bloco_estufa,
+                 [ T_SENAO, bloco_estufa ] ;
+leitura_solo = T_HUMIDADE, ABRE_PAR, NUM_INT, FECHA_PAR, comp_sensor, expr_aritmetica ;
+comp_sensor = OPERACAO_MENOR | OPERACAO_MENOR_IGUAL | OPERACAO_MAIOR
+            | OPERACAO_MAIOR_IGUAL | OPERACAO_IGUAL | OPERACAO_DIFERENTE ;
+
+Os testes acrescentados verificam um programa minimo, varios programas na mesma entrada, expressoes em ESPERAR, uma expressao incompleta e um bloco vazio. Os dois ultimos devem ser rejeitados. A regra de decisao associa SENAO ao SE mais proximo.
