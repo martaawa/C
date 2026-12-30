@@ -1,6 +1,6 @@
-# GreenScript - TP1 de Compiladores
+# GreenScript - Trabalhos Praticos TP1 e TP2
 
-Trabalho prático de Compiladores sobre a análise lexical da linguagem GreenScript.
+Projeto de Compiladores sobre a linguagem GreenScript. O TP1 trata da analise lexical e o TP2 da analise sintatica.
 
 ## Trabalho realizado 
 
@@ -26,9 +26,9 @@ O autómato inclui um estado inicial, um estado final e um estado de erro para s
 
 <img width="1099" height="605" alt="DFAFUNDOBRANCO drawio" src="https://github.com/user-attachments/assets/1ea261ff-4bb2-4013-9571-e6b9911a2530" />
 
-### 3.Analisador lexical em FLEX.
+### 3. Analisador lexical em FLEX
 
-Foi implementado um analisador lexical em FLEX no ficheiro src/greenscript.l.
+Foi implementado um analisador lexical em FLEX no ficheiro `TP1/relatorio/src/greenscript.l`.
 
 O programa permite:
 
@@ -44,21 +44,28 @@ Apresentar o total de tokens e erros lexicais no final.
 
 Para compilar e executar o analisador lexical no Ubuntu ou WSL, é necessário ter o FLEX e o GCC instalados.
 
-### Instalação
+### Instalacao
 
-`sudo apt update
-sudo apt install flex gcc libfl-dev`
+```bash
+sudo apt update
+sudo apt install flex gcc libfl-dev
+```
 
 ### Compilação
 
-Na pasta principal do projeto:
+Na pasta principal do projeto, executar:
 
-`flex -o lex.yy.c src/greenscript.l
-gcc -Wall -Wextra lex.yy.c -o greenscript -lfl`
+```bash
+cd TP1/relatorio
+flex -o src/lex.yy.c src/greenscript.l
+gcc -Wall -Wextra src/lex.yy.c -o greenscript -lfl
+```
 
 ### Execução
 
-`./greenscript caminho/do/ficheiro.txt`
+```bash
+./greenscript caminho/do/ficheiro.txt
+```
 
 O programa recebe o caminho do ficheiro a analisar como argumento.
 
@@ -110,10 +117,9 @@ Os testes confirmaram que o programa reconhece tokens válidos, identifica erros
 
 ## Ficheiros
 
-- `expressoes_regulares.md` — Expressões regulares utilizadas na análise lexical.
-- `DFA_estufa.drawio` — Diagrama editável do DFA.
-- `DFA__estufa.drawio.png` — Imagem do DFA.
-- `src/greenscript.l` — Implementação do analisador lexical em FLEX.
+- `TP1/relatorio/expressoes_regulares.md` — Expressoes regulares utilizadas na analise lexical.
+- `TP1/relatorio/DFA_estufa.drawio` — Diagrama editavel do DFA.
+- `TP1/relatorio/src/greenscript.l` — Implementacao do analisador lexical em FLEX.
 
 
 ### Testes
@@ -131,3 +137,51 @@ Foram preparados nove ficheiros.
 | `07_apenas_comentarios_e_separadores.txt` | Comentários, espaços, tabulações e linhas vazias. | 0/0 |
 | `08_vazio.txt` | Ficheiro vazio e fim imediato da entrada. | 0/0 |
 | `09_linhas_lf_crlf.txt` | Contagem de linhas com LF e CRLF. | 13/0 |
+
+## TP2 - Analise sintatica
+
+O analisador sintatico e descrito em `TP2/src/greenscript.y`, usando Bison. A gramatica aceita um ou mais programas. Cada programa e associado a um identificador de estufa e contem uma lista nao vazia de instrucoes. Os blocos de repeticao e decisao tambem tem de conter instrucoes.
+
+As expressoes aritmeticas aceitam numeros inteiros, parenteses e os operadores `+`, `-` e `*`. A multiplicacao tem precedencia sobre a adicao e a subtracao; estas partilham precedencia. Os tres operadores associam a esquerda. Nao existem operadores unarios. As instrucoes incluem comandos simples, repeticao e decisoes com `SE` e `SENAO`; `SENAO` associa-se ao `SE` mais proximo.
+
+### Gramatica (EBNF)
+
+```ebnf
+programa_principal = programa_estufa, { programa_estufa } ;
+programa_estufa = T_PROGRAMA, ID_ESTUFA, CHAV_ESQ, lista_instrucoes, CHAV_DIR ;
+lista_instrucoes = passo_estufa, { passo_estufa } ;
+bloco_estufa = CHAV_ESQ, lista_instrucoes, CHAV_DIR ;
+passo_estufa = acao_simples | laco_repetir | decisao_estufa ;
+
+expr_aritmetica = termo, { (OPERACAO_MAIS | OPERACAO_MENOS), termo } ;
+termo = fator, { OPERACAO_VEZES, fator } ;
+fator = NUM_INT | ABRE_PAR, expr_aritmetica, FECHA_PAR ;
+
+acao_simples = T_LIGAR, ABRE_PAR, ID_ESTUFA, FECHA_PAR, PONTOVIRG
+			 | T_DESLIGAR, ABRE_PAR, FECHA_PAR, PONTOVIRG
+			 | T_ABRIR, ABRE_PAR, FECHA_PAR, PONTOVIRG
+			 | T_FECHAR, ABRE_PAR, FECHA_PAR, PONTOVIRG
+			 | T_PARAR, ABRE_PAR, FECHA_PAR, PONTOVIRG
+			 | T_REGAR, ABRE_PAR, expr_aritmetica, VIRGULA, expr_aritmetica, FECHA_PAR, PONTOVIRG
+			 | T_AQUECER, ABRE_PAR, expr_aritmetica, FECHA_PAR, PONTOVIRG
+			 | T_ESPERAR, ABRE_PAR, expr_aritmetica, FECHA_PAR, PONTOVIRG ;
+
+laco_repetir = T_REPETIR, ABRE_PAR, expr_aritmetica, FECHA_PAR, bloco_estufa ;
+decisao_estufa = T_SE, ABRE_PAR, leitura_solo, FECHA_PAR, bloco_estufa,
+				 [ T_SENAO, bloco_estufa ] ;
+leitura_solo = T_HUMIDADE, ABRE_PAR, NUM_INT, FECHA_PAR, comp_sensor, expr_aritmetica ;
+comp_sensor = OPERACAO_MENOR | OPERACAO_MENOR_IGUAL | OPERACAO_MAIOR
+			| OPERACAO_MAIOR_IGUAL | OPERACAO_IGUAL | OPERACAO_DIFERENTE ;
+```
+
+### Testes TP2
+
+Os testes sintaticos verificam repeticoes aninhadas, decisoes com e sem `SENAO`, condicoes dentro de repeticoes, argumentos incorretos, `SENAO` isolado, condicoes malformadas, programas multiplos, expressoes aritmeticas e blocos vazios. Os ficheiros de entrada estao em `TP2/testes/`; cada um tem um ficheiro `.esperado` correspondente com `VALIDO` ou `INVALIDO`.
+
+Para gerar o parser Bison a partir da pasta `TP2`:
+
+```bash
+bison -Wcounterexamples -d -o src/greenscript.tab.c src/greenscript.y
+```
+
+O diretorio TP2 neste repositorio ainda nao inclui o lexer Flex nem o programa principal necessarios para compilar e executar o analisador completo.
