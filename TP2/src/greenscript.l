@@ -4,7 +4,6 @@
 #include <stdio.h>
 #include "greenscript.tab.h"
 
-/* Estado partilhado pelo scanner, yyerror() e main(). */
 int linha_atual = 1;
 int erros_lexicais = 0;
 int erros_sintaticos = 0;
@@ -109,7 +108,7 @@ int main(int argc, char **argv)
     }
 
     while (yylex() != 0) {
-        /* Os tokens são descartados nesta passagem. */
+        /* Os tokens são descartados aqui. */
     }
 
     if (erros_lexicais == 0) {
