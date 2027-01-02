@@ -4,7 +4,12 @@
 %token T_PROGRAMA
 %token T_LIGAR T_DESLIGAR T_ABRIR T_FECHAR T_PARAR
 %token T_REGAR T_AQUECER T_ESPERAR
-%token T_REPETIR T_HUMIDADE T_SE
+%token T_REPETIR T_HUMIDADE T_SE T_SENAO
+
+%code {
+    int yylex(void);
+    void yyerror(const char *mensagem);
+}
 
 %token ID_ESTUFA NUM_INT
 %token ABRE_PAR FECHA_PAR CHAV_ESQ CHAV_DIR VIRGULA PONTOVIRG
@@ -13,8 +18,6 @@
 
 %left OPERACAO_MAIS OPERACAO_MENOS
 %left OPERACAO_VEZES
-%precedence MENOS_SENAO
-%precedence T_SENAO
 
 %start programa_principal
 
@@ -43,7 +46,7 @@ laco_repetir
     ;
 
 decisao_estufa
-    : T_SE ABRE_PAR leitura_solo FECHA_PAR bloco_estufa %prec MENOS_SENAO
+    : T_SE ABRE_PAR leitura_solo FECHA_PAR bloco_estufa
     | T_SE ABRE_PAR leitura_solo FECHA_PAR bloco_estufa T_SENAO bloco_estufa
     ;
 
